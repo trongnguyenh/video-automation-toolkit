@@ -12,7 +12,7 @@ Environment:
   META_PAGE_TOKEN   Page access token (GitHub secret, never printed)
   META_PAGE_ID      Facebook Page id (default "me" = the Page the token belongs to)
   DRY_RUN=1         check token, accounts and images; publish nothing
-  GRAPH_VERSION     default v22.0
+  GRAPH_VERSION     default v25.0
 """
 import json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta
@@ -23,7 +23,7 @@ SCHEDULE = os.path.join(ROOT, "posting_schedule_dec2026.json")
 STATE = os.path.join(ROOT, "state", "meta_post_state.json")
 IMG_BASE = "https://raw.githubusercontent.com/trongnguyenh/video-automation-toolkit/0314f3f/cards/"
 TZ = ZoneInfo("America/Chicago")
-GRAPH = "https://graph.facebook.com/" + os.environ.get("GRAPH_VERSION", "v22.0")
+GRAPH = "https://graph.facebook.com/" + os.environ.get("GRAPH_VERSION", "v25.0")
 TOKEN = os.environ.get("META_PAGE_TOKEN", "").strip()
 PAGE_ID = os.environ.get("META_PAGE_ID", "me").strip()
 DRY = os.environ.get("DRY_RUN", "") in ("1", "true", "yes")
